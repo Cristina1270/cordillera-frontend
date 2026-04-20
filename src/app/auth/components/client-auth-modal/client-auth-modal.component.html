@@ -1,0 +1,35 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="dismiss()">
+        <ion-icon name="close-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="modal-content">
+  <div class="modal-body">
+    <div class="modal-icon-wrap">
+      <ion-icon name="lock-closed-outline"></ion-icon>
+    </div>
+
+    <h2>Acceso requerido</h2>
+    <p>Para continuar con esta acción necesitas tener una cuenta de cliente.</p>
+
+    <div class="modal-actions">
+      <ion-button expand="block" shape="round" (click)="goToLogin()" class="btn-login">
+        <ion-icon name="log-in-outline" slot="start"></ion-icon>
+        Iniciar sesión
+      </ion-button>
+      <ion-button expand="block" shape="round" fill="outline" (click)="goToRegister()">
+        <ion-icon name="person-add-outline" slot="start"></ion-icon>
+        Crear cuenta gratis
+      </ion-button>
+    </div>
+
+    <button class="modal-skip" (click)="dismiss()">
+      Continuar sin cuenta
+    </button>
+  </div>
+</ion-content>

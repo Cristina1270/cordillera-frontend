@@ -1,0 +1,7 @@
+{
+  "name": "IonicWeb",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

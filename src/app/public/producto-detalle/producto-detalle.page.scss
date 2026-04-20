@@ -1,0 +1,130 @@
+.product-image-wrapper {
+  position: relative;
+  height: 280px;
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-image-placeholder {
+  ion-icon {
+    font-size: 6rem;
+    color: rgba(255, 255, 255, 0.15);
+  }
+}
+
+.discount-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--ion-color-danger);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.product-info {
+  margin: -1.5rem 1rem 1rem;
+  border-radius: var(--gc-card-radius);
+  padding: 1.25rem;
+  background: #fff;
+  box-shadow: var(--gc-card-shadow);
+}
+
+.product-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+
+  .sku {
+    font-size: 0.78rem;
+    color: var(--ion-color-medium);
+    font-weight: 500;
+  }
+}
+
+.product-name {
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ion-color-dark);
+  margin: 0 0 0.75rem;
+}
+
+.price-block {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+
+  .price-current {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--ion-color-primary);
+  }
+
+  .price-original {
+    font-size: 1rem;
+    color: var(--ion-color-medium);
+    text-decoration: line-through;
+  }
+}
+
+.product-desc {
+  font-size: 0.9rem;
+  color: #4b5563;
+  line-height: 1.65;
+  margin: 0 0 1.25rem;
+}
+
+.qty-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f0f0f5;
+
+  .qty-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ion-color-dark);
+  }
+
+  .qty-selector {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #f3f4f6;
+    border-radius: 10px;
+    padding: 2px 4px;
+
+    .qty-value {
+      min-width: 28px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+  }
+
+  .qty-total {
+    margin-left: auto;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ion-color-primary);
+  }
+}
+
+.cta-section {
+  padding: 0 1rem 2rem;
+
+  .btn-comprar {
+    --background: var(--gc-gradient);
+    font-size: 1rem;
+    height: 52px;
+  }
+}

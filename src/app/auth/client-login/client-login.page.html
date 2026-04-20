@@ -1,0 +1,108 @@
+<ion-content [fullscreen]="true" class="auth-content">
+    <div class="auth-wrapper">
+      <!-- Header visual -->
+      <div class="auth-header">
+        <div class="auth-logo-wrap">
+          <app-logo></app-logo>
+        </div>
+        <h1>Bienvenido</h1>
+        <p>Ingresa con tu cuenta de cliente</p>
+      </div>
+
+      <!-- Card form -->
+      <div class="auth-card">
+        <!-- Error genérico -->
+        <div class="error-banner" *ngIf="errorMsg && !wrongRole">
+          <ion-icon name="alert-circle-outline"></ion-icon>
+          <span>{{ errorMsg }}</span>
+        </div>
+
+        <!-- Error de rol -->
+        <div class="wrong-role-banner" *ngIf="wrongRole">
+          <ion-icon name="shield-outline"></ion-icon>
+          <div>
+            <strong>Acceso no permitido</strong>
+            <p>Este perfil corresponde a la app móvil para operadores. Descárgala para continuar.</p>
+          </div>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+          <!-- Email -->
+          <div class="field">
+            <label class="field-label">Correo electrónico</label>
+            <div class="input-wrap" [class.input-error]="email?.invalid && email?.touched">
+              <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+              <ion-input
+                formControlName="email"
+                type="email"
+                placeholder="tucorreo@ejemplo.com"
+                autocomplete="email">
+              </ion-input>
+            </div>
+            <span class="field-error" *ngIf="email?.touched && email?.hasError('required')">
+              El correo es requerido
+            </span>
+            <span class="field-error" *ngIf="email?.touched && email?.hasError('email')">
+              Ingresa un correo válido
+            </span>
+          </div>
+
+          <!-- Contraseña -->
+          <div class="field">
+            <label class="field-label">Contraseña</label>
+            <div class="input-wrap" [class.input-error]="password?.invalid && password?.touched">
+              <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+              <ion-input
+                formControlName="password"
+                [type]="showPassword ? 'text' : 'password'"
+                placeholder="••••••••"
+                autocomplete="current-password">
+              </ion-input>
+              <ion-icon
+                [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+                class="input-icon-right"
+                (click)="showPassword = !showPassword">
+              </ion-icon>
+            </div>
+            <span class="field-error" *ngIf="password?.touched && password?.hasError('required')">
+              La contraseña es requerida
+            </span>
+            <span class="field-error" *ngIf="password?.touched && password?.hasError('minlength')">
+              Mínimo 6 caracteres
+            </span>
+          </div>
+
+          <div class="forgot-link">
+            <a routerLink="/auth/recuperar">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <ion-button
+            expand="block"
+            shape="round"
+            type="submit"
+            [disabled]="loading"
+            class="btn-submit">
+            <ion-spinner name="crescent" *ngIf="loading" slot="start"></ion-spinner>
+            {{ loading ? 'Ingresando...' : 'Iniciar sesión' }}
+          </ion-button>
+        </form>
+
+        <div class="auth-divider">
+          <span>¿No tienes cuenta?</span>
+        </div>
+
+        <ion-button
+          expand="block"
+          shape="round"
+          fill="outline"
+          routerLink="/auth/registro"
+          class="btn-register">
+          Crear cuenta gratis
+        </ion-button>
+      </div>
+
+      <a routerLink="/inicio" class="back-home">
+        <ion-icon name="arrow-back-outline"></ion-icon> Volver al inicio
+      </a>
+    </div>
+  </ion-content>

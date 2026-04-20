@@ -1,0 +1,12 @@
+<app-page-header title="Nuevo ticket" [showBack]="true"></app-page-header>
+  <ion-content [fullscreen]="true" class="ion-padding">
+    <ion-list lines="none">
+      <ion-item>
+        <ion-input label="Asunto" type="text" labelPlacement="floating"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-textarea label="Descripción" labelPlacement="floating" rows="5"></ion-textarea>
+      </ion-item>
+    </ion-list>
+    <ion-button expand="block" shape="round" class="ion-margin-top">Enviar ticket</ion-button>
+  </ion-content>

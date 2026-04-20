@@ -1,0 +1,48 @@
+<ion-header>
+    <ion-toolbar>
+      <ion-title>Soporte</ion-title>
+      <ion-buttons slot="end">
+        <ion-button fill="clear" (click)="nuevoTicket()">
+          <ion-icon name="add-circle-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content [fullscreen]="true">
+    <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+
+    <ng-container *ngIf="!loading">
+      <div class="tickets-list" *ngIf="tickets.length > 0; else emptyTpl">
+        <div class="ticket-card gc-card" *ngFor="let t of tickets">
+          <div class="ticket-header">
+            <ion-badge [color]="estadoColor[t.estado]">
+              {{ estadoLabel[t.estado] }}
+            </ion-badge>
+            <span class="ticket-date">{{ t.fechaCreacion | date:'dd/MM/yyyy' }}</span>
+          </div>
+
+          <h4 class="ticket-asunto">{{ t.asunto }}</h4>
+
+          <div class="ticket-footer">
+            <span class="ticket-id"># {{ t.id }}</span>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #emptyTpl>
+        <app-empty-state
+          icon="chatbubble-outline"
+          title="Sin tickets"
+          message="No tienes tickets de soporte activos.">
+        </app-empty-state>
+      </ng-template>
+    </ng-container>
+
+    <!-- FAB nuevo ticket -->
+    <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+      <ion-fab-button (click)="nuevoTicket()">
+        <ion-icon name="add-outline"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+  </ion-content>

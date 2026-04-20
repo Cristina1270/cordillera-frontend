@@ -1,0 +1,11 @@
+<ion-card class="product-card" [routerLink]="['/producto', producto.id]">
+  <div class="product-image">
+    <img [src]="producto.imagen || 'assets/icon/favicon.png'" [alt]="producto.nombre" />
+    <ion-badge color="danger" *ngIf="producto.stock === 0">Sin stock</ion-badge>
+  </div>
+  <ion-card-content>
+    <p class="product-name">{{ producto.nombre }}</p>
+    <p class="product-price">${{ producto.precio | number }}</p>
+    <ion-badge color="success" *ngIf="producto.stock > 0">En stock</ion-badge>
+  </ion-card-content>
+</ion-card>

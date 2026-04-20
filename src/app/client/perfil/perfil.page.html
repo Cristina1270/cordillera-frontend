@@ -1,0 +1,54 @@
+<ion-header>
+    <ion-toolbar>
+      <ion-title>Mi perfil</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content [fullscreen]="true">
+    <!-- Cabecera con avatar -->
+    <div class="profile-header">
+      <div class="profile-header-bg"></div>
+      <div class="profile-avatar">{{ initials }}</div>
+      <div class="profile-info">
+        <h2>{{ user?.nombre ?? 'Cliente' }}</h2>
+        <p>{{ user?.email ?? '' }}</p>
+        <ion-badge color="success">Cliente verificado</ion-badge>
+      </div>
+    </div>
+
+    <!-- Menú de cuenta -->
+    <div class="profile-section">
+      <p class="section-label">Mi cuenta</p>
+      <div class="profile-menu">
+        <a class="menu-item" routerLink="/client/pedidos">
+          <div class="menu-icon" style="--c: var(--ion-color-primary)">
+            <ion-icon name="receipt-outline"></ion-icon>
+          </div>
+          <span class="menu-label">Mis pedidos</span>
+          <ion-icon name="chevron-forward-outline" class="menu-arrow"></ion-icon>
+        </a>
+        <a class="menu-item" routerLink="/client/tickets">
+          <div class="menu-icon" style="--c: var(--ion-color-secondary)">
+            <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+          </div>
+          <span class="menu-label">Tickets de soporte</span>
+          <ion-icon name="chevron-forward-outline" class="menu-arrow"></ion-icon>
+        </a>
+        <a class="menu-item" routerLink="/catalogo">
+          <div class="menu-icon" style="--c: var(--ion-color-tertiary)">
+            <ion-icon name="grid-outline"></ion-icon>
+          </div>
+          <span class="menu-label">Ir al catálogo</span>
+          <ion-icon name="chevron-forward-outline" class="menu-arrow"></ion-icon>
+        </a>
+      </div>
+    </div>
+
+    <!-- Cerrar sesión -->
+    <div class="profile-section">
+      <button class="logout-btn" (click)="logout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+        Cerrar sesión
+      </button>
+    </div>
+  </ion-content>

@@ -1,0 +1,55 @@
+<ion-header>
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/inicio" text=""></ion-back-button>
+      </ion-buttons>
+      <ion-title>Catálogo</ion-title>
+      <ion-buttons slot="end">
+        <ion-button routerLink="/auth/login" fill="clear">
+          <ion-icon name="person-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+    <ion-toolbar>
+      <ion-searchbar
+        [(ngModel)]="busqueda"
+        placeholder="Buscar productos..."
+        [debounce]="300"
+        animated>
+      </ion-searchbar>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content [fullscreen]="true">
+    <!-- Filtros de categoría -->
+    <div class="filter-row">
+      <ion-chip
+        *ngFor="let cat of categorias"
+        [color]="categoriaActiva === cat ? 'primary' : 'light'"
+        [outline]="categoriaActiva !== cat"
+        (click)="seleccionarCategoria(cat)">
+        {{ cat }}
+      </ion-chip>
+    </div>
+
+    <!-- Resultados -->
+    <div class="results-header">
+      <span>{{ productosFiltrados.length }} productos</span>
+    </div>
+
+    <!-- Grid de productos -->
+    <div class="products-grid" *ngIf="productosFiltrados.length > 0; else emptyTpl">
+      <app-product-card
+        *ngFor="let p of productosFiltrados"
+        [producto]="p">
+      </app-product-card>
+    </div>
+
+    <ng-template #emptyTpl>
+      <app-empty-state
+        icon="search-outline"
+        title="Sin resultados"
+        message="Intenta con otro término de búsqueda.">
+      </app-empty-state>
+    </ng-template>
+  </ion-content>

@@ -1,0 +1,138 @@
+// Reutiliza los mismos estilos base de client-login.page.scss
+// Las clases .auth-content, .auth-wrapper, .auth-header, .auth-card,
+// .field, .input-wrap, .btn-submit, .auth-divider, .back-home, .error-banner
+// se definen aquí para independencia del módulo.
+
+.auth-content {
+  --background: linear-gradient(160deg, #0f1117 0%, #1e1b4b 100%);
+}
+
+.auth-wrapper {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+
+  h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #fff;
+    margin: 0.75rem 0 0.4rem;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  margin-bottom: 1.25rem;
+  font-size: 0.85rem;
+  color: #dc2626;
+}
+
+.field {
+  margin-bottom: 1rem;
+
+  .field-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+  }
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  background: #f9fafb;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 0 12px;
+  transition: border-color 0.2s;
+
+  &:focus-within {
+    border-color: var(--ion-color-primary);
+    background: #fff;
+  }
+
+  &.input-error {
+    border-color: var(--ion-color-danger);
+  }
+
+  .input-icon {
+    font-size: 1.1rem;
+    color: var(--ion-color-medium);
+    flex-shrink: 0;
+    margin-right: 6px;
+  }
+
+  .input-icon-right {
+    font-size: 1.1rem;
+    color: var(--ion-color-medium);
+    cursor: pointer;
+    margin-left: 6px;
+  }
+
+  ion-input {
+    --background: transparent;
+    --padding-start: 0;
+    font-size: 0.9rem;
+  }
+}
+
+.btn-submit {
+  --background: var(--gc-gradient);
+  height: 50px;
+  font-size: 0.95rem;
+  margin: 0.5rem 0 1.25rem;
+}
+
+.auth-divider {
+  text-align: center;
+  margin: 0 0 1rem;
+
+  span {
+    font-size: 0.8rem;
+    color: var(--ion-color-medium);
+  }
+}
+
+.back-home {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1.5rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.82rem;
+
+  &:hover {
+    color: #fff;
+  }
+}

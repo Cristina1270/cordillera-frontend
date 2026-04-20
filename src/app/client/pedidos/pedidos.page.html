@@ -1,0 +1,50 @@
+<ion-header>
+    <ion-toolbar>
+      <ion-title>Mis pedidos</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content [fullscreen]="true">
+    <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+
+    <ng-container *ngIf="!loading">
+      <!-- Lista -->
+      <div class="pedidos-list" *ngIf="pedidos.length > 0; else emptyTpl">
+        <div class="pedido-card gc-card" *ngFor="let p of pedidos" [routerLink]="['/client/pedidos', p.id]">
+          <div class="pedido-header">
+            <span class="pedido-num"># {{ p.id }}</span>
+            <ion-badge [color]="estadoColor[p.estado]">
+              {{ estadoLabel[p.estado] }}
+            </ion-badge>
+          </div>
+
+          <div class="pedido-body">
+            <div class="pedido-info">
+              <span class="pedido-label">Fecha</span>
+              <span class="pedido-val">{{ p.fechaCreacion | date:'dd/MM/yyyy' }}</span>
+            </div>
+            <div class="pedido-info">
+              <span class="pedido-label">Total</span>
+              <span class="pedido-val pedido-total">${{ p.total | number }}</span>
+            </div>
+          </div>
+
+          <div class="pedido-footer">
+            <span>Ver detalle</span>
+            <ion-icon name="chevron-forward-outline"></ion-icon>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #emptyTpl>
+        <app-empty-state
+          icon="receipt-outline"
+          title="Sin pedidos"
+          message="Aún no has realizado ningún pedido.">
+        </app-empty-state>
+        <div class="ion-padding">
+          <ion-button expand="block" shape="round" routerLink="/catalogo">Ir al catálogo</ion-button>
+        </div>
+      </ng-template>
+    </ng-container>
+  </ion-content>

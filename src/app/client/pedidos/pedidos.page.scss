@@ -1,0 +1,70 @@
+.pedidos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 1rem;
+}
+
+.pedido-card {
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.pedido-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.875rem;
+
+  .pedido-num {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--ion-color-dark);
+  }
+}
+
+.pedido-body {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 1rem;
+}
+
+.pedido-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  .pedido-label {
+    font-size: 0.75rem;
+    color: var(--ion-color-medium);
+    font-weight: 500;
+  }
+
+  .pedido-val {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ion-color-dark);
+  }
+
+  .pedido-total {
+    color: var(--ion-color-primary);
+    font-size: 1rem;
+  }
+}
+
+.pedido-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  padding-top: 0.75rem;
+  border-top: 1px solid #f0f0f5;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ion-color-primary);
+}

@@ -1,0 +1,90 @@
+<ion-content [fullscreen]="true" class="auth-content">
+    <div class="auth-wrapper">
+      <div class="auth-header">
+        <app-logo></app-logo>
+        <h1>Crear cuenta</h1>
+        <p>Regístrate y accede a todos los beneficios</p>
+      </div>
+
+      <div class="auth-card">
+        <div class="error-banner" *ngIf="errorMsg">
+          <ion-icon name="alert-circle-outline"></ion-icon>
+          <span>{{ errorMsg }}</span>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+          <!-- Nombre -->
+          <div class="field">
+            <label class="field-label">Nombre completo</label>
+            <div class="input-wrap" [class.input-error]="nombre?.invalid && nombre?.touched">
+              <ion-icon name="person-outline" class="input-icon"></ion-icon>
+              <ion-input formControlName="nombre" type="text" placeholder="Juan Pérez"></ion-input>
+            </div>
+            <span class="field-error" *ngIf="nombre?.touched && nombre?.hasError('required')">El nombre es requerido</span>
+            <span class="field-error" *ngIf="nombre?.touched && nombre?.hasError('minlength')">Mínimo 3 caracteres</span>
+          </div>
+
+          <!-- Email -->
+          <div class="field">
+            <label class="field-label">Correo electrónico</label>
+            <div class="input-wrap" [class.input-error]="email?.invalid && email?.touched">
+              <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+              <ion-input formControlName="email" type="email" placeholder="tucorreo@ejemplo.com"></ion-input>
+            </div>
+            <span class="field-error" *ngIf="email?.touched && email?.hasError('required')">El correo es requerido</span>
+            <span class="field-error" *ngIf="email?.touched && email?.hasError('email')">Ingresa un correo válido</span>
+          </div>
+
+          <!-- Contraseña -->
+          <div class="field">
+            <label class="field-label">Contraseña</label>
+            <div class="input-wrap" [class.input-error]="password?.invalid && password?.touched">
+              <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+              <ion-input
+                formControlName="password"
+                [type]="showPassword ? 'text' : 'password'"
+                placeholder="Mínimo 6 caracteres">
+              </ion-input>
+              <ion-icon
+                [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+                class="input-icon-right"
+                (click)="showPassword = !showPassword">
+              </ion-icon>
+            </div>
+            <span class="field-error" *ngIf="password?.touched && password?.hasError('minlength')">Mínimo 6 caracteres</span>
+          </div>
+
+          <!-- Confirmar -->
+          <div class="field">
+            <label class="field-label">Confirmar contraseña</label>
+            <div class="input-wrap" [class.input-error]="confirmPassword?.touched && form.hasError('mismatch')">
+              <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+              <ion-input
+                formControlName="confirmPassword"
+                [type]="showPassword ? 'text' : 'password'"
+                placeholder="Repite tu contraseña">
+              </ion-input>
+            </div>
+            <span class="field-error" *ngIf="confirmPassword?.touched && form.hasError('mismatch')">
+              Las contraseñas no coinciden
+            </span>
+          </div>
+
+          <ion-button expand="block" shape="round" type="submit" [disabled]="loading" class="btn-submit">
+            <ion-spinner name="crescent" *ngIf="loading" slot="start"></ion-spinner>
+            {{ loading ? 'Creando cuenta...' : 'Crear mi cuenta' }}
+          </ion-button>
+        </form>
+
+        <div class="auth-divider"><span>¿Ya tienes cuenta?</span></div>
+
+        <ion-button expand="block" shape="round" fill="outline" routerLink="/auth/login">
+          Iniciar sesión
+        </ion-button>
+      </div>
+
+      <a routerLink="/inicio" class="back-home">
+        <ion-icon name="arrow-back-outline"></ion-icon> Volver al inicio
+      </a>
+    </div>
+  </ion-content>

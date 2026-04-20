@@ -1,0 +1,52 @@
+<ion-header>
+    <ion-toolbar>
+      <ion-title>Inicio</ion-title>
+      <ion-buttons slot="end">
+        <ion-button fill="clear" routerLink="/client/perfil">
+          <ion-icon name="person-circle-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content [fullscreen]="true">
+    <!-- Greeting -->
+    <div class="greeting-card">
+      <div class="greeting-pattern"></div>
+      <div class="greeting-content">
+        <span class="greeting-sub">¡Bienvenido de vuelta!</span>
+        <h2>{{ firstName }}</h2>
+        <p>Explora nuestros productos o revisa tus pedidos.</p>
+      </div>
+      <div class="greeting-icon">
+        <ion-icon name="home-outline"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Acciones rápidas -->
+    <div class="section">
+      <h3 class="section-title">Acciones rápidas</h3>
+      <div class="actions-grid">
+        <a class="action-card" *ngFor="let a of acciones" [routerLink]="a.route">
+          <div class="action-icon" [attr.data-color]="a.color">
+            <ion-icon [name]="a.icon"></ion-icon>
+          </div>
+          <span>{{ a.label }}</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Banner catálogo -->
+    <div class="section">
+      <div class="catalog-banner" routerLink="/catalogo">
+        <div class="catalog-banner-text">
+          <h4>Descubre lo nuevo</h4>
+          <p>Los últimos gadgets smart para tu hogar</p>
+          <ion-button size="small" shape="round" fill="outline" color="light">
+            Ver catálogo
+          </ion-button>
+        </div>
+        <ion-icon name="storefront-outline" class="catalog-banner-icon"></ion-icon>
+      </div>
+    </div>
+  </ion-content>

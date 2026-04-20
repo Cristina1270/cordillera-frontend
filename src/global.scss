@@ -1,0 +1,107 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+// ── Base ──────────────────────────────────────────────────────────────────────
+* {
+  box-sizing: border-box;
+}
+
+ion-content {
+  --background: var(--ion-background-color);
+}
+
+ion-toolbar {
+  --background: #ffffff;
+  --border-color: #f0f0f5;
+}
+
+ion-item {
+  --background: transparent;
+  --border-color: #e5e7eb;
+  --padding-start: 0;
+  --inner-padding-end: 0;
+}
+
+// ── Typography ────────────────────────────────────────────────────────────────
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--ion-color-dark);
+}
+
+a {
+  text-decoration: none;
+  color: var(--ion-color-primary);
+}
+
+// ── Cards ─────────────────────────────────────────────────────────────────────
+.gc-card {
+  background: #ffffff;
+  border-radius: var(--gc-card-radius);
+  box-shadow: var(--gc-card-shadow);
+  padding: 1.25rem;
+}
+
+// ── Status badges ─────────────────────────────────────────────────────────────
+.badge-estado {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+// ── Buttons ───────────────────────────────────────────────────────────────────
+ion-button {
+  --border-radius: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+// ── Forms ─────────────────────────────────────────────────────────────────────
+ion-input, ion-textarea, ion-select {
+  --border-radius: 10px;
+  --background: #f9fafb;
+  --padding-start: 14px;
+  --padding-end: 14px;
+}
+
+.field-error {
+  font-size: 0.78rem;
+  color: var(--ion-color-danger);
+  margin: 2px 0 8px 4px;
+}
+
+// ── Section layout ────────────────────────────────────────────────────────────
+.section {
+  padding: 1.75rem 1.25rem;
+}
+
+.section-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin: 0 0 1rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+
+  .section-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ion-color-primary);
+  }
+}
